@@ -1,0 +1,20 @@
+{
+  "DESIGN_NAME": "core",
+  "PDK": "sky130A",
+  "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+  "VERILOG_FILES": [
+    "dir::../../rtl/alu.v",
+    "dir::../../rtl/regfile.v",
+    "dir::../../rtl/immgen.v",
+    "dir::../../rtl/decoder.v",
+    "dir::../../rtl/core.v"
+  ],
+  "VERILOG_INCLUDE_DIRS": [
+    "/work/rtl"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10,
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 30,
+  "PL_TARGET_DENSITY_PCT": 60
+}

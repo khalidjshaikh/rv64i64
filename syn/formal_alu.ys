@@ -1,0 +1,12 @@
+# Prove the ALU matches the bit-level reference model for every operation and
+# every input combination (a single SAT query over all 16 opcodes).
+#
+# err is asserted when the RTL result differs from the reference; a successful
+# proof means no such input exists.
+
+read_verilog -I rtl rtl/alu.v formal/alu_formal.v
+
+prep -top alu_formal
+flatten
+opt -purge
+sat -prove err 0 -show-inputs -verify

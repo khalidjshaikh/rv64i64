@@ -1,0 +1,16 @@
+# Generic Yosys synthesis of the complete SoC.
+#
+# The RAM is shrunk to 4 KiB for this flow so that memory_map produces a
+# reasonable netlist; the core-only numbers come from synth_core.ys.
+
+read_verilog -DMEM_BYTES=4096 -I rtl rtl/alu.v rtl/regfile.v rtl/immgen.v rtl/decoder.v rtl/core.v rtl/mem.v rtl/soc.v
+
+hierarchy -check -top soc
+synth -top soc
+stat
+
+flatten
+stat
+
+write_verilog -noattr build/soc_netlist.v
+write_json build/soc.json

@@ -1,0 +1,62 @@
+# Ground-truth RV64I encodings produced by LLVM: llvm-mc --triple=riscv64 --mattr=+i
+# Format: <assembly source>\t<word>
+addi ra, sp, -2048	80010093
+slti gp, tp, 2047	7ff22193
+sltiu t0, t1, -1	fff33293
+xori t2, s0, 2047	7ff44393
+ori s1, a0, 1	00156493
+andi a1, a2, 0	00067593
+slli a3, a4, 63	03f71693
+srli a5, a6, 32	02085793
+srai a7, s2, 63	43f95893
+add s3, s4, s5	015a09b3
+sub s6, s7, s8	418b8b33
+sll s9, s10, s11	01bd1cb3
+slt t3, t4, t5	01eeae33
+sltu t6, ra, sp	0020bfb3
+xor gp, tp, t0	005241b3
+srl t1, t2, s0	0083d333
+sra s1, a0, a1	40b554b3
+or a2, a3, a4	00e6e633
+and a5, a6, a7	011877b3
+addiw s2, s3, -1	fff9891b
+slliw s4, s5, 31	01fa9a1b
+srliw s6, s7, 1	001bdb1b
+sraiw s8, s9, 31	41fcdc1b
+addw s10, s11, t3	01cd8d3b
+subw t4, t5, t6	41ff0ebb
+sllw ra, sp, gp	003110bb
+srlw tp, t0, t1	0062d23b
+sraw t2, s0, s1	409453bb
+lui a0, 1048575	fffff537
+auipc a1, 74565	12345597
+jal 0	000000ef
+jalr sp, -4(gp)	ffc18167
+beq ra, sp, 0	00208063
+bne gp, tp, 0	00419063
+blt t0, t1, 0	0062c063
+bge t2, s0, 0	0083d063
+bltu s1, a0, 0	00a4e063
+bgeu a1, a2, 0	00c5f063
+lb a3, -1(a4)	fff70683
+lh a5, 2(a6)	00281783
+lw a7, 4(s2)	00492883
+ld s3, 8(s4)	008a3983
+lbu s5, 16(s6)	010b4a83
+lhu s7, 32(s8)	020c5b83
+lwu s9, 64(s10)	040d6c83
+sb s11, -1(t3)	ffbe0fa3
+sh t4, 2(t5)	01df1123
+sw t6, 4(ra)	01f0a223
+sd sp, 8(gp)	0021b423
+fence	0ff0000f
+fence.i	0000100f
+ecall	00000073
+ebreak	00100073
+beq ra, sp, -4	fe208ee3
+jal ra, -8	ff9ff0ef
+bne gp, tp, -12	fe419ae3
+bgeu t0, t1, -4096	8062f063
+blt t2, s0, 4094	7e83cfe3
+jal s1, -1048576	800004ef
+jal s1, 1048574	7ffff4ef

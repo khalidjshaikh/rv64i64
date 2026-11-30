@@ -1,0 +1,18 @@
+# Generic Yosys synthesis of the CPU core alone (no memory).
+#
+# Outputs:
+#   build/core_netlist.v   gate-level Verilog
+#   build/core.json        JSON netlist
+#   build/synth_core.log   full log (written by the Makefile)
+
+read_verilog -I rtl rtl/alu.v rtl/regfile.v rtl/immgen.v rtl/decoder.v rtl/core.v
+
+hierarchy -check -top core
+synth -top core
+stat
+
+flatten
+stat
+
+write_verilog -noattr build/core_netlist.v
+write_json build/core.json

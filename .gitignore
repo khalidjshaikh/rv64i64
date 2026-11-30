@@ -1,0 +1,5 @@
+build/
+syn/openlane/runs/
+__pycache__/
+*.pyc
+*.vcd

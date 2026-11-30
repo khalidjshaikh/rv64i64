@@ -1,0 +1,10 @@
+# ECP5 technology mapping (area estimate, no place-and-route).
+#
+# A 512-byte instance keeps the distributed-RAM mapping tractable (the core
+# uses an asynchronous read port, so the array cannot use block RAM).
+
+read_verilog -DMEM_BYTES=512 -I rtl rtl/alu.v rtl/regfile.v rtl/immgen.v rtl/decoder.v rtl/core.v rtl/mem.v rtl/soc.v
+
+hierarchy -check -top soc
+synth_ecp5 -top soc -json build/soc_ecp5.json
+stat
